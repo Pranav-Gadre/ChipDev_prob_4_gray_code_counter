@@ -39,6 +39,13 @@ always @ (posedge clk) begin
     end 
 end 
 
-assign out = out_bin ^ {1'b0, out_bin[DATA_WIDTH-1:1]};
+generate 
+if (DATA_WIDTH > 1) begin 
+    assign out = out_bin ^ {1'b0, out_bin[DATA_WIDTH-1:1]};
+end else begin 
+    assign out = out_bin ^ 1'b0;
+end 
+endgenerate
+
 
 endmodule
