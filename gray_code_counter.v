@@ -31,7 +31,7 @@ module gray_code_counter #(
 
 reg [DATA_WIDTH-1:0] out_bin;
 
-always @ (posedge clk, negedge resetn) begin 
+always @ (posedge clk) begin 
     if (!resetn) begin 
         out_bin <= 'b0;
     end else begin 
